@@ -4,7 +4,7 @@
 
 A modern, full-featured multi-vendor e-commerce platform with dedicated experiences for **Customers**, **Vendors**, and **Admins** — built with React, TypeScript, and Supabase.
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen?style=for-the-badge)](https://your-deploy-link.vercel.app)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen?style=for-the-badge)](https://veloura0.netlify.app/)
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Backend-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
@@ -114,8 +114,8 @@ supabase/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/veloura.git
-cd veloura
+git clone https://github.com/TheVoidJulius/multi-vendor-ecom-site.git
+cd multi-vendor-ecom-site
 
 # 2. Install dependencies
 npm install
