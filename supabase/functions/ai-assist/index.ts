@@ -290,9 +290,18 @@ serve(async (req) => {
         if (!payload.query) throw new Error("query required");
         result = await smartFilters(String(payload.query).slice(0, 200));
         break;
-      case "recommend":
-        result = await recommend(payload.userId || null, payload.productId || null, Math.min(payload.limit || 6, 12));
+      case "recommend": {
+        // Never trust a client-supplied userId: this function uses the service
+        // role key, so that would expose any user's cart and wishlist.
+        let userId: string | null = null;
+        const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+        if (token) {
+          const { data } = await supabase.auth.getUser(token);
+          userId = data?.user?.id ?? null;
+        }
+        result = await recommend(userId, payload.productId || null, Math.min(Number(payload.limit) || 6, 12));
         break;
+      }
       case "product-qa":
         if (!payload.productId || !payload.question) throw new Error("productId and question required");
         result = await productQA(payload.productId, String(payload.question).slice(0, 500));
